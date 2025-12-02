@@ -20,4 +20,11 @@ public class CourseTest {
         assertEquals(30, c.getDuration());
         assertEquals("Manuela", c.getProfessor());
     }
+
+    @Test
+    void testShowInformationString() {
+        Course c = new Course("Test", 10);
+        String info = c.showInformationString();
+        assertEquals("", info, "Course base debe devolver un string vacío.");
+    }
 }

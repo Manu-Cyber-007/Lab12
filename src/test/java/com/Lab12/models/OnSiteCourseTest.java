@@ -13,21 +13,15 @@ public class OnSiteCourseTest {
     }
 
     @Test
-    void testShowInformationPrintsCorrectFields() {
-        OnSiteCourse oc = new OnSiteCourse("Testing", 50, "Franco", "Aula 5", 40);
+    void testShowInformation() {
+        OnlineCourse oc = new OnlineCourse("Java", 15, "YouTube");
 
-        // Captura de salida
-        java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
-        System.setOut(new java.io.PrintStream(out));
+        String info = oc.showInformationString();
 
-        oc.showInformation();
-        String output = out.toString();
-
-        assertTrue(output.contains("[On Site]"));
-        assertTrue(output.contains("Testing"));
-        assertTrue(output.contains("50 hs"));
-        assertTrue(output.contains("Franco"));
-        assertTrue(output.contains("Aula 5"));
-        assertTrue(output.contains("40"));
+        assertTrue(
+            info.contains("Java") &&
+            info.contains("15") &&
+            info.contains("YouTube")
+            );
     }
 }

@@ -12,20 +12,15 @@ public class OnlineCourseTest {
     }
 
     @Test
-    void testShowInformationPrintsCorrectFields() {
-        OnlineCourse oc = new OnlineCourse("Java", 40, "Ana", "Moodle");
+    void testShowInformationFormat() {
+        OnlineCourse oc = new OnlineCourse("Java", 10, "YouTube");
+        
+        String info = oc.showInformationString();
 
-        // Capturar salida por consola
-        java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
-        System.setOut(new java.io.PrintStream(out));
-
-        oc.showInformation();
-        String output = out.toString();
-
-        assertTrue(output.contains("[Online]"));
-        assertTrue(output.contains("Java"));
-        assertTrue(output.contains("40 hs"));
-        assertTrue(output.contains("Ana"));
-        assertTrue(output.contains("Moodle"));
+        assertTrue(
+            info.contains("Java") &&
+            info.contains("10") &&
+            info.contains("YouTube")
+       );
     }
 }

@@ -1,0 +1,4 @@
+# Carpetas que no deben subirse
+target/
+.vscode/
+
